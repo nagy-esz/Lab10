@@ -23,8 +23,35 @@ Complete the program to print the first 10 elements of the sequences! For arithm
 
 #include <stdio.h>
 
-int main(){
+int arithmetig_seq(int n, int start, int diff){
+  if(n == 1){
+    return start;
+  }else{
+    return diff+arithmetig_seq(n-1, start, diff);
+}
+}
 
+int geometric_seq(int n, int start, int mult){
+  if(n == 1){
+    return start;
+  }else{
+    return mult*geometric_seq(n-1, start, mult);
+}
+}
+
+int main(void){
+  int arith_start = 1;
+  int geom_start = 2;
+  int diff = 5;
+  int mult = 2;
+  for (int i = 1; i<=10; i++){
+    printf("%d\t", arithmetig_seq(i, arith_start, diff));
+  }
+  printf("\n");
+  for(int i = 1; i<=10; i++){
+    printf("%d\t", geometric_seq(i, geom_start, mult));
+  }
+  printf("\n");
 
   return 0;
 }

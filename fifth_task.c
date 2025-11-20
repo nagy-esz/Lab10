@@ -10,8 +10,23 @@ To print for example 1234 in base 10 numeral system first the 1234/10 (123) shou
 
 #include <stdio.h>
 
-int main(){
-
+void numeral_system(int number, int base){
+  if(number == 0)
+    return;
+  
+  numeral_system(number/base, base);
+  printf("%d", number%base);
+  printf("\t");
+}
+int main(void){
+  int number1 = 1234;
+  int base1 = 10;
+  numeral_system(number1, base1);
+  printf("\n");
+  int number2 = 6;
+  int base2 = 2;
+  numeral_system(number2, base2);
+  printf("\n");
 
   return 0;
 }

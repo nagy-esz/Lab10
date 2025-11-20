@@ -11,7 +11,21 @@ Use the debugger to trace the stack!
 
 #include <stdio.h>
 
-int main(){
+int fib(int n){
+    if(n == 1){
+        return 0;
+    }
+    else if(n == 2){
+        return 1;
+    }else{
+        return fib(n-1)+fib(n-2);
+    }
+}
 
-return 0;
+int main(void){
+    int n = 40;
+    int x = 5;
+    printf("%d\n", fib(n));
+    printf("%d\n", fib(x));
+    return 0;
 }
